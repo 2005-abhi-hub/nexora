@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up — Nexora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/auth.css"/>
+</head>
+<body class="auth-body">
+
+  <div class="auth-wrapper">
+    <!-- LEFT PANEL -->
+    <div class="auth-panel-left">
+      <a href="/" class="logo auth-logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+          <polygon points="20,2 38,12 38,28 20,38 2,28 2,12" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <polygon points="20,9 31,15 31,25 20,31 9,25 9,15" fill="var(--accent)" opacity="0.2"/>
+          <circle cx="20" cy="20" r="4" fill="var(--accent)"/>
+        </svg>
+        <span>Nexora</span>
+      </a>
+      <div class="panel-copy">
+        <h2>Join 2,000+ brands building with Nexora.</h2>
+        <p>Create your free account and get access to our full suite of creative tools and project management features.</p>
+      </div>
+      <div class="panel-orb p-orb1"></div>
+      <div class="panel-orb p-orb2"></div>
+      <div class="panel-features">
+        <div class="pf-item"><span class="pf-check">✦</span>Free account — no credit card needed</div>
+        <div class="pf-item"><span class="pf-check">✦</span>Access to project dashboard</div>
+        <div class="pf-item"><span class="pf-check">✦</span>Direct line to our creative team</div>
+        <div class="pf-item"><span class="pf-check">✦</span>Exclusive studio resources & guides</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-panel-right">
+      <div class="auth-form-wrap">
+        <div class="auth-header">
+          <h3>Create Account</h3>
+          <p>Already have an account? <a href="/login">Log in</a></p>
+        </div>
+
+        <% if (error) { %>
+          <div class="auth-alert error"><span>⚠</span> <%= error %></div>
+        <% } %>
+
+        <form action="/signup" method="POST" class="auth-form" id="signupForm" novalidate>
+          <div class="field-group">
+            <label>Full Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">◎</span>
+              <input type="text" name="fullname" placeholder="Jane Doe" required autocomplete="name"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉</span>
+              <input type="email" name="email" placeholder="jane@company.com" required autocomplete="email"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" name="password" placeholder="Min. 6 characters" required id="signupPass" autocomplete="new-password"/>
+              <button type="button" class="toggle-pass" onclick="togglePass('signupPass', this)">Show</button>
+            </div>
+            <div class="password-strength" id="strengthBar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel"></span>
+          </div>
+          <div class="field-group">
+            <label>Confirm Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" name="confirmPassword" placeholder="Repeat password" required id="confirmPass" autocomplete="new-password"/>
+              <button type="button" class="toggle-pass" onclick="togglePass('confirmPass', this)">Show</button>
+            </div>
+          </div>
+          <label class="checkbox-wrap">
+            <input type="checkbox" required/>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+          <button type="submit" class="btn-auth">Create Account →</button>
+        </form>
+
+        <div class="auth-divider"><span>or sign up with</span></div>
+        <div class="social-btns">
+          <button class="social-btn">
+            <svg viewBox="0 0 24 24" width="18"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="social-btn">
+            <svg viewBox="0 0 24 24" width="18"><path fill="currentColor" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePass(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') { input.type = 'text'; btn.textContent = 'Hide'; }
+      else { input.type = 'password'; btn.textContent = 'Show'; }
+    }
+
+    // Password strength indicator
+    document.getElementById('signupPass').addEventListener('input', function() {
+      const val = this.value;
+      const fill = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      let strength = 0;
+      if (val.length >= 6) strength++;
+      if (val.length >= 10) strength++;
+      if (/[A-Z]/.test(val)) strength++;
+      if (/[0-9]/.test(val)) strength++;
+      if (/[^A-Za-z0-9]/.test(val)) strength++;
+      const pct = (strength / 5) * 100;
+      fill.style.width = pct + '%';
+      const colors = ['', '#ef4444', '#f97316', '#eab308', '#22c55e', '#16a34a'];
+      const labels = ['', 'Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
+      fill.style.background = colors[strength] || '#ef4444';
+      label.textContent = val.length ? labels[strength] || 'Very Weak' : '';
+      label.style.color = colors[strength] || '#ef4444';
+    });
+  </script>
+</body>
+</html>

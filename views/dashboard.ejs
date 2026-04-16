@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Nexora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/dashboard.css"/>
+</head>
+<body class="dash-body">
+  <nav class="dash-nav">
+    <a href="/" class="logo">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+        <polygon points="20,2 38,12 38,28 20,38 2,28 2,12" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="20" cy="20" r="4" fill="var(--accent)"/>
+      </svg>
+      <span>Nexora</span>
+    </a>
+    <div class="dash-nav-right">
+      <div class="dash-avatar"><%= user.fullname.charAt(0).toUpperCase() %></div>
+      <span class="dash-name"><%= user.fullname %></span>
+      <a href="/logout" class="btn-nav-outline small">Logout</a>
+    </div>
+  </nav>
+
+  <main class="dash-main">
+    <div class="dash-welcome">
+      <div>
+        <h1>Welcome back, <em><%= user.fullname.split(' ')[0] %></em> ✦</h1>
+        <p>Here's a summary of your Nexora workspace. Your account is active and ready.</p>
+      </div>
+      <a href="/" class="btn-primary">View Site →</a>
+    </div>
+
+    <div class="dash-cards">
+      <div class="dash-card">
+        <div class="dc-icon">◈</div>
+        <div class="dc-info">
+          <strong>Account ID</strong>
+          <span><%= user.id %></span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-icon" style="color:#4ade80">✉</div>
+        <div class="dc-info">
+          <strong>Email</strong>
+          <span><%= user.email %></span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-icon" style="color:#f97316">✦</div>
+        <div class="dc-info">
+          <strong>Plan</strong>
+          <span>Free — Starter</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-icon" style="color:#a78bfa">◎</div>
+        <div class="dc-info">
+          <strong>Status</strong>
+          <span class="status-active">● Active</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-section-grid">
+      <div class="dash-section-card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+          <a href="#" class="qa-item">
+            <span class="qa-icon">◈</span>
+            <div><strong>Start a Project</strong><p>Submit a new brief to our team</p></div>
+          </a>
+          <a href="#" class="qa-item">
+            <span class="qa-icon">✦</span>
+            <div><strong>Schedule a Call</strong><p>Book time with a creative lead</p></div>
+          </a>
+          <a href="#" class="qa-item">
+            <span class="qa-icon">⬡</span>
+            <div><strong>View Resources</strong><p>Access our brand toolkit & guides</p></div>
+          </a>
+        </div>
+      </div>
+      <div class="dash-section-card">
+        <h3>Account Details</h3>
+        <div class="account-details">
+          <div class="ad-row"><span>Full Name</span><strong><%= user.fullname %></strong></div>
+          <div class="ad-row"><span>Email</span><strong><%= user.email %></strong></div>
+          <div class="ad-row"><span>Member Since</span><strong><%= new Date(parseInt(user.id)).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) %></strong></div>
+          <div class="ad-row"><span>Account Type</span><strong>Standard</strong></div>
+        </div>
+        <a href="/logout" class="btn-danger">Sign Out</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
